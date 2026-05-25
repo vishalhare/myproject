@@ -1,0 +1,28 @@
+```plaintext
+ec2 - AWS EC2 quick commands
+
+# Describe instances
+aws ec2 describe-instances --region us-east-1
+
+# Start / Stop instances
+aws ec2 start-instances --instance-ids i-0123456789abcdef0
+aws ec2 stop-instances --instance-ids i-0123456789abcdef0
+
+# Run a new instance (example)
+aws ec2 run-instances \
+	--image-id ami-0abcdef1234567890 \
+	--count 1 \
+	--instance-type t2.micro \
+	--key-name my-key-pair \
+	--security-group-ids sg-0123456789abcdef0
+
+# Create a key pair
+aws ec2 create-key-pair --key-name my-key-pair --query 'KeyMaterial' --output text > my-key-pair.pem
+
+# Terminate instance
+aws ec2 terminate-instances --instance-ids i-0123456789abcdef0
+
+# Useful: describe security groups
+aws ec2 describe-security-groups --group-ids sg-0123456789abcdef0
+
+``` 
